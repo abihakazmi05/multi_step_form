@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Step Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <i id="themeIcon" class="fas fa-moon"></i>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-title">
+            <span>Step 1</span><strong>Your Info</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-title">
+            <span>Step 2</span><strong>Select Plan</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-title">
+            <span>Step 3</span><strong>Add-ons</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-title">
+            <span>Step 4</span><strong>Summary</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <form id="multiStepForm">
+        <div class="form-step active">
+          <h2>Personal info</h2>
+          <p>Please provide your name, email address, and phone number.</p>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="e.g. Stephen King" required>
+
+            <label for="email">Email Address</label>
+            <input id="email" type="email" placeholder="e.g. stephenking@lorem.com" required>
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="e.g. +1 234 567 890" required>
+          </div>
+          <button type="button" onclick="nextStep()">Next Step</button>
+        </div>
+
+        <div class="form-step">
+          <h2>Select Plan</h2>
+          <p>Choose your subscription plan.</p>
+          <div class="form-group">
+            <label><input type="radio" name="plan" value="Basic" required> Basic Plan</label>
+            <label><input type="radio" name="plan" value="Premium"> Premium Plan</label>
+          </div>
+          <button type="button" onclick="prevStep()">Previous</button>
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+
+        <div class="form-step">
+          <h2>Add-ons</h2>
+          <p>Select additional services.</p>
+          <div class="form-group">
+            <label><input type="checkbox" name="addon" value="Support"> 24/7 Support</label>
+            <label><input type="checkbox" name="addon" value="Storage"> Extra Storage</label>
+          </div>
+          <button type="button" onclick="prevStep()">Previous</button>
+          <button type="button" onclick="nextStep()">Next</button>
+        </div>
+
+        <div class="form-step">
+          <h2>Summary</h2>
+          <p>Review and confirm your information.</p>
+          <div class="form-group">
+            <p>Details shown here after final implementation.</p>
+          </div>
+          <button type="button" onclick="prevStep()">Previous</button>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll(".form-step");
+
+    function showStep(index) {
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+      });
+    }
+
+    function nextStep() {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    document.getElementById("multiStepForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Form submitted successfully!");
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById("themeIcon");
+      const currentTheme = html.getAttribute("data-theme");
+
+      if (currentTheme === "dark") {
+        html.setAttribute("data-theme", "light");
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+      } else {
+        html.setAttribute("data-theme", "dark");
+        icon.classList.remove("fa-moon");
+        icon.classList.add("fa-sun");
+      }
+    }
+  </script>
+</body>
+</html>
